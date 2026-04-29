@@ -1,0 +1,21 @@
+{
+  "source": "DomSamangy/NBA_Shots_04_23",
+  "source_url": "https://github.com/DomSamangy/NBA_Shots_04_25",
+  "original_source": "NBA.com",
+  "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25"
+  ],
+  "rows": 1061029,
+  "season_counts": {
+    "2020-21": 190673,
+    "2021-22": 216276,
+    "2022-23": 216808,
+    "2023-24": 218266,
+    "2024-25": 219006
+  },
+  "output": "data\\processed\\nba_shots_2021_2025.csv"
+}

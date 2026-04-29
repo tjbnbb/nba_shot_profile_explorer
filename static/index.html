@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA Shot Profile Explorer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Data Visualization Final Project</p>
+        <h1>NBA Shot Profile Explorer</h1>
+      </div>
+      <div class="stat-strip" aria-label="Selection comparison summary">
+        <div class="stat-group">
+          <strong id="primaryStatLabel">Explore</strong>
+          <span id="attemptsStat">0</span>
+          <small>Attempts</small>
+          <span id="fgStat">0.0%</span>
+          <small>FG%</small>
+          <span id="ppsStat">0.00</span>
+          <small>Points / Shot</small>
+        </div>
+        <div class="stat-group compare">
+          <strong id="compareStatLabel">Compare</strong>
+          <span id="compareAttemptsStat">0</span>
+          <small>Attempts</small>
+          <span id="compareFgStat">0.0%</span>
+          <small>FG%</small>
+          <span id="comparePpsStat">0.00</span>
+          <small>Points / Shot</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="control-panel" aria-label="Visualization controls">
+        <section>
+          <h2>Explore</h2>
+          <label>
+            Explore type
+            <select id="exploreTypeSelect">
+              <option value="player">Player</option>
+              <option value="team">Team</option>
+            </select>
+          </label>
+          <label>
+            <span id="exploreEntityLabel">Selected player</span>
+            <select id="exploreSelect"></select>
+          </label>
+          <label>
+            Selected season
+            <select id="seasonSelect"></select>
+          </label>
+        </section>
+
+        <section>
+          <h2>Shot Map Mode</h2>
+          <div class="segmented" role="group" aria-label="Shot map mode">
+            <button class="active" data-mode="frequency" type="button">Frequency</button>
+            <button data-mode="efficiency" type="button">Efficiency</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Compare</h2>
+          <label>
+            Compare type
+            <select id="compareTypeSelect">
+              <option value="player">Player</option>
+              <option value="team">Team</option>
+            </select>
+          </label>
+          <label>
+            <span id="compareEntityLabel">Comparison player</span>
+            <select id="compareSelect"></select>
+          </label>
+          <label>
+            Comparison season
+            <select id="compareSeasonSelect"></select>
+          </label>
+        </section>
+      </aside>
+
+      <section class="court-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Spatial View</p>
+            <h2 id="mainTitle">Shot Map</h2>
+          </div>
+          <p id="selectionLabel" class="selection-label"></p>
+        </div>
+        <div class="court-grid">
+          <div class="court-wrap">
+            <svg id="mainCourt" viewBox="0 0 500 470" role="img" aria-label="Main half-court shot map"></svg>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <div class="court-wrap compare-wrap">
+            <svg id="compareCourt" viewBox="0 0 500 470" role="img" aria-label="Comparison half-court shot map"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-panel">
+        <div>
+          <p class="eyebrow">Regional Summary</p>
+          <h2>Where the Shots Come From</h2>
+          <div class="summary-legend">
+            <span><i class="legend-dot primary"></i>Explore</span>
+            <span><i class="legend-dot compare"></i>Compare</span>
+          </div>
+          <div id="zoneBars" class="zone-bars"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
